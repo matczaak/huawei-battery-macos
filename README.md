@@ -1,5 +1,4 @@
 # Huawei Battery Control for macOS
-
 battery charge threshold control for Huawei MateBook and Honor MagicBook laptops running macOS 11+
 
 macOS has no built-in ACPI-WMI driver and blocks userspace from evaluating ACPI methods directly. `HuaweiWMI.kext` attaches to the firmware's `HWMI` device and exposes a minimal `IOUserClient` bridge, while `huawei-battery` handles protocol selection and config persistence.
