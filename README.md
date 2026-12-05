@@ -1,4 +1,5 @@
 # Huawei Battery Control for macOS
+
 battery charge threshold control for Huawei MateBook and Honor MagicBook laptops running macOS 11+
 
 macOS has no built-in ACPI-WMI driver and blocks userspace from evaluating ACPI methods directly. `HuaweiWMI.kext` attaches to the firmware's `HWMI` device and exposes a minimal `IOUserClient` bridge, while `huawei-battery` handles protocol selection and config persistence.
@@ -34,7 +35,7 @@ make all
 ./install.sh
 ```
 
-`install.sh` builds if needed, installs `huawei-battery` to `/usr/local/bin/huawei-battery`, locates your boot drive's EFI partition (override with `EFI_DEV=diskXsY ./install.sh`), swaps `HuaweiWMI.kext` into `EFI/OC/Kexts/`, backs up and updates `config.plist` (`plutil`-validated before replacing), and installs the boot-restore `LaunchDaemon`. reboot afterwards so OpenCore loads the kext.
+`install.sh` installs `huawei-battery` to `/usr/local/bin/huawei-battery`, locates your boot drive's EFI partition (override with `EFI_DEV=diskXsY ./install.sh`), swaps `HuaweiWMI.kext` into `EFI/OC/Kexts/`, backs up and updates `config.plist` (`plutil`-validated before replacing), and installs the boot-restore `LaunchDaemon`. reboot afterwards so OpenCore loads the kext.
 
 ### manual
 

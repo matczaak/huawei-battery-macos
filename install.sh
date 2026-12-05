@@ -2,15 +2,20 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-KEXT_SRC="$SCRIPT_DIR/build/HuaweiWMI.kext"
-CLI_SRC="$SCRIPT_DIR/build/huawei-battery"
 EFI_MOUNT="/Volumes/EFI"
 EFI_KEXTS="$EFI_MOUNT/EFI/OC/Kexts"
 EFI_PLIST="$EFI_MOUNT/EFI/OC/config.plist"
 
-if [[ ! -d "$KEXT_SRC" || ! -f "$CLI_SRC" ]]; then
-    echo "Building project first..."
-    make -C "$SCRIPT_DIR" all
+if [[ -d "$SCRIPT_DIR/HuaweiWMI.kext" && -f "$SCRIPT_DIR/huawei-battery" ]]; then
+    KEXT_SRC="$SCRIPT_DIR/HuaweiWMI.kext"
+    CLI_SRC="$SCRIPT_DIR/huawei-battery"
+elif [[ -d "$SCRIPT_DIR/build/HuaweiWMI.kext" && -f "$SCRIPT_DIR/build/huawei-battery" ]]; then
+    KEXT_SRC="$SCRIPT_DIR/build/HuaweiWMI.kext"
+    CLI_SRC="$SCRIPT_DIR/build/huawei-battery"
+else
+    echo "Error: HuaweiWMI.kext and huawei-battery not found."
+    echo "If installing from source, run 'make all' first."
+    exit 1
 fi
 
 echo "==> Installing CLI to /usr/local/bin/huawei-battery (requires sudo)..."
